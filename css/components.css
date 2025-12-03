@@ -1,0 +1,123 @@
+button,
+[data-as="button"] {
+  /* Baseline, but also limited (type) */
+  --variant: attr(data-variant type(<custom-ident>));
+  --size: attr(data-size type(<custom-ident>), default);
+  --theme: if(
+    style(--variant: primary): var(--theme-primary) ;
+      style(--variant: clear): unset; else: var(--theme-bg) ;
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: if(style(--size: icon): 0.25rem; else: 0.5rem;);
+  padding-block: 0.25rem;
+  border-radius: 0.5rem;
+  min-width: if(style(--size: icon): 0; else: 5rem;);
+  transition: all 100ms linear;
+
+  /* Limited */
+  corner-shape: squircle;
+
+  &:hover {
+    /* Limited */
+    background-color: oklch(from var(--theme) l calc(c * 1.5) h);
+    /* Baseline 2024 */
+    backdrop-filter: if(
+      style(--variant: clear): brightness(0.7) ; else: none ;
+    );
+  }
+
+  &:disabled {
+    filter: grayscale(1);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  @media screen and (width < 800px) {
+    align-items: center;
+  }
+
+  > li {
+    view-transition-name: match-element;
+  }
+}
+
+progress {
+  --theme: var(--theme-primary);
+  background-color: transparent;
+  block-size: 0.5em;
+  width: 100vw;
+  max-width: max(280px, 60vw);
+
+  &::-webkit-progress-bar {
+    border-radius: 0.25rem;
+    background-color: currentColor;
+  }
+  &::-webkit-progress-value {
+    border-radius: 0.25rem;
+    background-color: var(--theme-primary);
+    filter: blur(1px);
+    transition: width 100ms linear;
+  }
+}
+
+textarea {
+  resize: none;
+  field-sizing: content;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+  padding: 0.25rem;
+}
+
+dialog {
+  --theme: var(--theme-elevated);
+  flex-direction: column;
+  inset: 0;
+  justify-self: center;
+  align-self: center;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  width: min(80dvw, 600px);
+  height: min(80dvh, 800px);
+  gap: 1rem;
+  opacity: 0;
+  scale: 95%;
+  transition:
+    opacity 0.3s,
+    scale 0.3s,
+    display 0.3s allow-discrete;
+
+  &[open] {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* Baseline 2024 */
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      scale: 95%;
+    }
+  }
+
+  & > main {
+    --theme: var(--theme-bg);
+    flex: 1;
+    min-height: 0;
+    overflow: scroll;
+    border-radius: 0.5rem;
+  }
+
+  & > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

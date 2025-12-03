@@ -1,0 +1,45 @@
+@import "./normalize.css" layer(normalize);
+@import "./theme.css" layer(theme);
+@import "./base.css" layer(base);
+@import "./directives.css" layer(directives);
+@import "./components.css" layer(components);
+@import "./slides.css" layer(slides);
+
+.message {
+  --variant: attr(data-variant type(<custom-ident>));
+  --theme: if(
+    style(--variant: local): var(--theme-primary) ; else: var(--theme-elevated)
+      ;
+  );
+  margin-block: 0.25rem;
+  margin-inline: 0.5rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.25rem;
+  width: fit-content;
+  max-width: 80%;
+  position: relative;
+
+  > p:first-of-type {
+    font-weight: 700;
+  }
+
+  &[data-variant="local"] {
+    align-self: end;
+    > p:first-of-type {
+      display: none;
+    }
+
+    [popover="hint"] {
+      left: calc(anchor(right) + 2rem);
+    }
+  }
+
+  [popover="hint"] {
+    white-space: nowrap;
+    /* Limited */
+    right: calc(anchor(left) + 2rem);
+    align-self: anchor-center;
+    position-try-fallbacks: flip-inline;
+  }
+}

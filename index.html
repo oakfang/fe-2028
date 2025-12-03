@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontending like it's 2028</title>
+    <link rel="stylesheet" href="/css/index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "presentation": "/js/presentation.js",
+          "routing": "/js/routing.js",
+          "app": "/js/app.js"
+        }
+      }
+    </script>
+    <script type="module" src="/js/index.js"></script>
+  </head>
+  <body class="presentation loading">
+    <section class="slide" tabindex="0">
+      <h1 data-font="10">Frontending Like It's 2028</h1>
+      <p>Alon Niv</p>
+      <footer class="controls">
+        <button disabled data-variant="primary">Previous</button>
+        <a data-as="button" data-variant="primary" href="/slides/2">Next</a>
+      </footer>
+    </section>
+
+    <section class="slide" tabindex="0">
+      <style>
+        .slide:nth-of-type(2) {
+          .container {
+            display: flex;
+            gap: 6vw;
+
+            @media screen and (width < 800px) {
+              flex-direction: column-reverse;
+            }
+          }
+
+          .placeholder {
+            padding: 2ch;
+            border: 2px dashed currentColor;
+            border-radius: 1rem;
+            corner-shape: squircle;
+            aspect-ratio: 6 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+      </style>
+      <div class="container">
+        <div class="placeholder">I'm in front of you</div>
+
+        <div data-gap="2" data-direction="column">
+          <h2 data-font="3">Alon Niv</h2>
+          <ul data-font="1.5">
+            <li>🤖 DSPM & AISPM</li>
+            <li>ℹ️ 33, Tel Aviv, Married</li>
+            <li>🧙‍♂️ Books with dragon and/or magic</li>
+            <li>💙 React</li>
+            <li>💰 Angular</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" tabindex="0">
+      <h2 data-font="5">Agenda</h2>
+      <ul data-font="1.5">
+        <li>Availability Categories</li>
+        <li>... surprise!</li>
+        <li>Questions</li>
+      </ul>
+    </section>
+
+    <section class="slide" tabindex="0">
+      <div data-gap="2" data-direction="column">
+        <h2 data-font="5">Availability Categories</h2>
+        <ul data-font="1.5">
+          <li>Baseline 2015~ (flex)</li>
+          <li>Baseline 2022 (scroll-snap)</li>
+          <li>Baseline 2024 (Relative Color Syntax)</li>
+          <li>Baseline 2025 (URLPattern)</li>
+          <li>Limited (attr type)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" tabindex="0" id="poll-slide">
+      <h2 data-font="5">What should we talk about?</h2>
+      <form data-endpoint="/vote">
+        <ul data-font="1.5" data-gap="1" style="align-items: stretch">
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              Navigation API
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="nav_api"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              Observables
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="observables"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              View Transitions
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="view_transition"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              CSS Conditionals
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="css_if"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              CSS Relative Color Syntax & Theming
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="css_rcs"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              CSS attribute access & CSS directives
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="css_attr"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+
+          <li>
+            <label data-gap="1" style="justify-content: space-between">
+              Popovers
+              <button
+                data-variant="primary"
+                type="submit"
+                name="vote"
+                value="html_popovers"
+                max="100"
+                value="0"
+              >
+                Vote
+              </button>
+            </label>
+          </li>
+        </ul>
+      </form>
+      <ul data-font="1.5" data-gap="1" hidden>
+        <li>
+          <label data-gap="1" data-direction="column">
+            Navigation API
+            <progress id="nav_api" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            Observables
+            <progress id="observables" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            View Transitions
+            <progress id="view_transition" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            CSS Conditionals
+            <progress id="css_if" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            CSS Relative Color Syntax & Theming
+            <progress id="css_rcs" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            CSS attribute access & CSS directives
+            <progress id="css_attr" max="100" value="0">0%</progress>
+          </label>
+        </li>
+
+        <li>
+          <label data-gap="1" data-direction="column">
+            Popovers
+            <progress id="html_popovers" max="100" value="0">0%</progress>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="slide" tabindex="0">
+      <h2 data-font="5">Questions?</h2>
+      <button
+        data-variant="primary"
+        command="show-modal"
+        commandfor="chat_window"
+      >
+        Ask Here
+      </button>
+      <dialog id="chat_window" popover="auto" closedby="any">
+        <header>
+          <h3 data-font="1.5">Chat</h3>
+          <button
+            data-variant="clear"
+            data-size="icon"
+            command="close"
+            commandfor="chat_window"
+          >
+            ❌
+          </button>
+        </header>
+
+        <main>
+          <ul id="messages">
+          </ul>
+        </main>
+
+        <footer>
+          <form
+            data-endpoint="/messages"
+            data-gap="1"
+            style="align-items: baseline"
+          >
+            <textarea required name="content"></textarea>
+            <button type="submit" data-variant="primary">Send</button>
+          </form>
+        </footer>
+      </dialog>
+    </section>
+  </body>
+</html>

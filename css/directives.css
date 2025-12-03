@@ -1,0 +1,25 @@
+[data-font] {
+  --mult: attr(data-font type(<number>));
+  font-size: clamp(1rem, calc(1vw * var(--mult)), calc(1rem * var(--mult)));
+}
+
+[data-gap] {
+  --gap: attr(data-gap type(<number>));
+  --direction: attr(data-direction type(<custom-ident>), row);
+  display: flex;
+  flex-direction: var(--direction);
+  gap: calc(var(--gap) * 1rem);
+}
+
+[popover="hint"] {
+  background-color: light-dark(black, white);
+  color: light-dark(white, black);
+  position: absolute;
+  inset: unset;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+
+  &:popover-open {
+    display: block;
+  }
+}

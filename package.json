@@ -1,0 +1,19 @@
+{
+  "name": "fe-2028",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/localtunnel": "^2.0.4"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "unique-names-generator": "^4.7.1"
+  },
+  "scripts": {
+    "dev": "bun run ."
+  }
+}

@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light dark;
+  /* Baseline 2024 */
+  --theme-bg: light-dark(
+    oklch(98.4% 0.003 247.858),
+    oklch(12.9% 0.042 264.695)
+  );
+  --theme-primary: light-dark(
+    oklch(62.3% 0.214 259.815),
+    oklch(54.6% 0.245 262.881)
+  );
+  --theme-elevated: light-dark(
+    oklch(96.8% 0.007 247.896),
+    oklch(27.9% 0.041 260.031)
+  );
+}

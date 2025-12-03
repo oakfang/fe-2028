@@ -1,0 +1,73 @@
+@property --theme {
+  syntax: "*";
+  inherits: false;
+}
+
+* {
+  /* Limited */
+  background-color: if(style(--theme): var(--theme) ; else: inherits;);
+  /* Could have used contrast-color() - Limited (Safari) */
+  /* Relative color syntax - Baseline 2024 */
+  color: if(
+    style(--theme): oklch(
+        from var(--theme) clamp(0, (l / 0.623 - 1) * -infinity, 1) c h
+      )
+      ; else: inherits;
+  );
+}
+
+:root {
+  --theme: var(--theme-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  hanging-punctuation: first allow-end last;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+    Apple Color Emoji,
+    Segoe UI Emoji,
+    Segoe UI Symbol;
+}
+
+body {
+  width: 100dvw;
+  height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  /* Baseline 2024 */
+  text-wrap: balance;
+  font-weight: 500;
+  text-align: center;
+
+  &:is(h1, h2, h3) {
+    font-weight: 700;
+  }
+
+  &:is(h1) {
+    text-transform: uppercase;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
